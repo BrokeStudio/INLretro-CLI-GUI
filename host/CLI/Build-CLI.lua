@@ -1,6 +1,6 @@
 project "CLI"
 language "C++"
-cppdialect "C++17"
+cppdialect "C++20"
 targetdir "Binaries/%{cfg.buildcfg}"
 debugdir "Binaries/%{cfg.targetdir}"
 staticruntime "off"
