@@ -348,7 +348,7 @@ static uint8_t gb_ram_wr_verify(uint16_t addr, uint8_t data)
  * Rtn:  SUCCESS if all words are written and verified, or no words remain
  *       STOPPED if a word still differs after three write attempts
  */
-static uint8_t gen_rom_write_page_verify(buffer* buff)
+static uint8_t gen_rom_write_page_verify(buffer* buff, uint8_t part_num)
 {
   uint16_t cur = buff->cur_byte; // need 16 bits here so it won't overflow
   const uint16_t last = buff->last_idx;
@@ -379,7 +379,11 @@ static uint8_t gen_rom_write_page_verify(buffer* buff)
 
     do {
       // write word
-      readback = gen_rom_flash_wr_short(addr, value);
+      if(part_num == USE_SHORT) {
+        readback = gen_rom_flash_wr_short(addr, value);
+      } else if(part_num == USE_LONG) {
+        readback = gen_rom_flash_wr_long(addr, value);
+      }
       if(readback == value) {
         LED_IP_PU();
         cur += 2;
@@ -840,8 +844,10 @@ uint8_t flash_buff(buffer* buff)
       // same code for buff->mapper BASIC, SSF2 and RNBW
       if(buff->part_num == USE_BUFFER) {
         result = gen_rom_write_page_buffer_verify(buff);
+      } else if(buff->part_num == USE_SHORT || buff->part_num == USE_LONG) {
+        result = gen_rom_write_page_verify(buff, buff->part_num);
       } else {
-        result = gen_rom_write_page_verify(buff);
+        return ERR_BUFF_PART_NUM_RANGE;
       }
       break;
 

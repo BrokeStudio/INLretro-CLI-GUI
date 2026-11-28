@@ -117,8 +117,8 @@ void gen_refresh_addr(uint8_t force_set_time)
 {
   // TODO decode #TIME & #LO_MEM
   uint32_t addr = ((uint32_t)gen_addr_hi << 16) | gen_addr_lo; // A23-A0
-  uint8_t addr_hi = (addr >> 17) & 0x7f;                         // A23-A17
-  uint16_t addr_lo = (addr >> 1) & 0xffff;                       // A16-A1
+  uint8_t addr_hi = (addr >> 17) & 0x7f;                       // A23-A17
+  uint16_t addr_lo = (addr >> 1) & 0xffff;                     // A16-A1
 
   uint8_t time;
   if(force_set_time) {
@@ -750,9 +750,8 @@ static uint16_t gen_rom_wr_polling(uint16_t addr_lo, uint16_t data)
 }
 
 /* Desc: Program a 16-bit flash word using the short unlock profile
- *       use flash word offsets 0x0555/0x02AA, corresponding to Genesis
- *       byte addresses 0x0AAA/0x0554
- *       poll the target through gen_rom_wr_polling
+ *       issue unlock commands at word offsets 0x0555/0x02AA (Genesis byte
+ *       addresses 0x0AAA/0x0554), then poll through gen_rom_wr_polling
  *       no USB polling is performed
  * Pre:  gen_init() setup of I/O pins
  *       high byte address and mapper selected for the target and unlock commands
@@ -770,6 +769,35 @@ uint16_t gen_rom_flash_wr_short(uint16_t addr_lo, uint16_t data)
   gen_rom_wr(0x0555 << 1, 0x00AA);
   gen_rom_wr(0x02AA << 1, 0x0055);
   gen_rom_wr(0x0555 << 1, 0x00A0);
+
+  // write data
+  gen_rom_wr(addr_lo, data);
+
+  rv = gen_rom_wr_polling(addr_lo, data);
+
+  return rv;
+}
+
+/* Desc: Program a 16-bit flash word using the long unlock profile
+ *       issue unlock commands at word offsets 0x5555/0x2AAA (Genesis byte
+ *       addresses 0xAAAA/0x5554), then poll through gen_rom_wr_polling
+ *       no USB polling is performed
+ * Pre:  gen_init() setup of I/O pins
+ *       high byte address and mapper selected for the target and unlock commands
+ *       addr_lo even; flash supports the 0x00AA/0x0055/0x00A0 sequence
+ * Post: Write attempted; return does not guarantee successful programming
+ *       gen_addr_lo left at target; data bus input
+ *       /AS, /C_CE, /C_OE, /LDSW and /UDSW high
+ * Rtn:  Last 16-bit word read at target; compare with data to detect failure
+ */
+uint16_t gen_rom_flash_wr_long(uint16_t addr_lo, uint16_t data)
+{
+  uint16_t rv;
+
+  // write unlock command
+  gen_rom_wr(0x5555 << 1, 0x00AA);
+  gen_rom_wr(0x2AAA << 1, 0x0055);
+  gen_rom_wr(0x5555 << 1, 0x00A0);
 
   // write data
   gen_rom_wr(addr_lo, data);

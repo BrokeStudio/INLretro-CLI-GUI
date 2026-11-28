@@ -135,6 +135,8 @@
 // operand LSB
 #define USE_UNLOCK_BYPASS 0x01  // tells the flash routine that unlock bypass programming can be used if available
 #define USE_BUFFER 0x02         // tells the flash routine that buffered programing can be used if available
+#define USE_SHORT 0x03         // tells the flash routine to use short unlock profile (0x0555/0x02AA) programming
+#define USE_LONG 0x04         // tells the flash routine to use long unlock profile (0x5555/0x2AAA) programming
 
 // manufacturer IDs
 // #define SST_MANF_ID 0xBF

@@ -54,7 +54,7 @@ local devices         = {
   { manufacturer_id = 0xAD, id = 0x2223,   part_number = "HY29F400 / AMI29F400AB (top boot block)",    size = 512,    unlock_bypass = false, buffer = false, unlock_profile_name = "long" },
   { manufacturer_id = 0xAD, id = 0x22AB,   part_number = "HY29F400 / AMI29F400AB (bottom boot block)", size = 512,    unlock_bypass = false, buffer = false, unlock_profile_name = "long" },
 
-  --SST39SF
+  -- SST39SF
   { manufacturer_id = 0xBF, id = 0xB7,     part_number = "SST39SF040",                                 size = 512,    unlock_bypass = false, buffer = false, unlock_profile_name = "long" },
   { manufacturer_id = 0xBF, id = 0xB6,     part_number = "SST39SF020",                                 size = 256,    unlock_bypass = false, buffer = false, unlock_profile_name = "long" },
   { manufacturer_id = 0xBF, id = 0xB5,     part_number = "SST39SF010A",                                size = 128,    unlock_bypass = false, buffer = false, unlock_profile_name = "long" },

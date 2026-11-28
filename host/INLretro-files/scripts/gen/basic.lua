@@ -30,11 +30,11 @@ local flash_chip
 --- Erase one flash sector on the 32Mb Genesis cartridge.
 -- @param addr integer 24-bit sector address, 0x000000-0x3FFFFF
 local function rom_erase_sector(addr)
-  gen.rom_wr(0x000555 << 1, 0x00AA)
-  gen.rom_wr(0x0002AA << 1, 0x0055)
-  gen.rom_wr(0x000555 << 1, 0x0080)
-  gen.rom_wr(0x000555 << 1, 0x00AA)
-  gen.rom_wr(0x0002AA << 1, 0x0055)
+  gen.rom_wr(0x005555 << 1, 0x00AA)
+  gen.rom_wr(0x002AAA << 1, 0x0055)
+  gen.rom_wr(0x005555 << 1, 0x0080)
+  gen.rom_wr(0x005555 << 1, 0x00AA)
+  gen.rom_wr(0x002AAA << 1, 0x0055)
   gen.rom_wr(addr, 0x0030)
 
   local temp = gen.rom_rd(addr)
@@ -71,9 +71,9 @@ local function rom_flash_byte(addr, value)
     log.info("write a byte", help.hex_0x6(addr), help.hex_0x4(value))
   end
 
-  gen.rom_wr(0x000555 << 1, 0x00AA)
-  gen.rom_wr(0x0002AA << 1, 0x0055)
-  gen.rom_wr(0x000555 << 1, 0x00A0)
+  gen.rom_wr(0x005555 << 1, 0x00AA)
+  gen.rom_wr(0x002AAA << 1, 0x0055)
+  gen.rom_wr(0x005555 << 1, 0x00A0)
   gen.rom_wr(addr, value)
 
   local rv = gen.rom_rd(addr_lo)
@@ -157,6 +157,12 @@ local function rom_flash(file, rom_size_kb)
   if flash_chip.buffer == true then
     options = "USE_BUFFER"
     log.info("Using buffer programming")
+  elseif flash_chip.unlock_profile_name == "short" then
+    options = "USE_SHORT"
+    log.info("Using short unlock profile programming")
+  elseif flash_chip.unlock_profile_name == "long" then
+    options = "USE_LONG"
+    log.info("Using long unlock profile programming")
   end
 
   -- disable SRAM
@@ -582,12 +588,12 @@ local function process(process_opts, console_opts)
         -- disable SRAM
         gen.ram_disable()
 
-        gen.rom_wr(0x000555 << 1, 0x00AA)
-        gen.rom_wr(0x0002AA << 1, 0x0055)
-        gen.rom_wr(0x000555 << 1, 0x0080)
-        gen.rom_wr(0x000555 << 1, 0x00AA)
-        gen.rom_wr(0x0002AA << 1, 0x0055)
-        gen.rom_wr(0x000555 << 1, 0x0010)
+        gen.rom_wr(0x005555 << 1, 0x00AA)
+        gen.rom_wr(0x002AAA << 1, 0x0055)
+        gen.rom_wr(0x005555 << 1, 0x0080)
+        gen.rom_wr(0x005555 << 1, 0x00AA)
+        gen.rom_wr(0x002AAA << 1, 0x0055)
+        gen.rom_wr(0x005555 << 1, 0x0010)
 
         rv = gen.rom_rd(0x0000)
         while (rv ~= gen.rom_rd(0x0000)) do

@@ -383,9 +383,9 @@ local function rom_get_chip()
 
   -- flash manf ID
   rom_wr(0x000000 << 1, 0x00F0)
-  rom_wr(0x000555 << 1, 0x00AA)
-  rom_wr(0x0002AA << 1, 0x0055)
-  rom_wr(0x000555 << 1, 0x0090)
+  rom_wr(0x005555 << 1, 0x00AA)
+  rom_wr(0x002AAA << 1, 0x0055)
+  rom_wr(0x005555 << 1, 0x0090)
 
   manufacturer_id = rom_rd(0x000000 << 1)
   chips.display_manufacturer(manufacturer_id)
