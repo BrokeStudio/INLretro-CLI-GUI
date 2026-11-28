@@ -221,7 +221,7 @@ int main(int argc, char** argv)
   // - Use '#define IMGUI_ENABLE_FREETYPE' in your imconfig file to use Freetype for higher quality font rendering.
   // - Read 'docs/FONTS.md' for more instructions and details.
   // - Remember that in C/C++ if you want to include a backslash \ in a string literal you need to write a double backslash \\ !
-  io.Fonts->AddFontDefault();
+  ImFont* DefaultFont = io.Fonts->AddFontDefault();
   // io.Fonts->AddFontFromFileTTF("c:\\Windows\\Fonts\\segoeui.ttf", 18.0f);
   // io.Fonts->AddFontFromFileTTF("../../misc/fonts/DroidSans.ttf", 16.0f);
   // io.Fonts->AddFontFromFileTTF("../../misc/fonts/Roboto-Medium.ttf", 16.0f);
@@ -230,9 +230,6 @@ int main(int argc, char** argv)
   // IM_ASSERT(font != nullptr);
 
   float baseFontSize = 18.0f; // 13.0f is the size of the default font. Change to the font size you use.
-
-  // add Roboto Mono Regular font
-  ImFont* RobotoMonoRegularFont = io.Fonts->AddFontFromMemoryCompressedBase85TTF(RobotoMonoRegular_compressed_data_base85, baseFontSize);
 
   // add FontAwesome fonts
   float iconFontSize = baseFontSize * 2.0f / 3.0f; // FontAwesome fonts need to have their sizes reduced by 2.0f/3.0f in order to align correctly
@@ -244,6 +241,13 @@ int main(int argc, char** argv)
   io.Fonts->AddFontFromMemoryCompressedBase85TTF(fa_regular_400_compressed_data_base85, iconFontSize, &icons_config, icons_ranges);
   io.Fonts->AddFontFromMemoryCompressedBase85TTF(fa_solid_900_compressed_data_base85, iconFontSize, &icons_config, icons_ranges);
 
+  // add Roboto Mono Regular font
+  ImFont* RobotoMonoRegularFont = io.Fonts->AddFontFromMemoryCompressedBase85TTF(RobotoMonoRegular_compressed_data_base85, baseFontSize);
+
+  // add FontAwesome fonts
+  io.Fonts->AddFontFromMemoryCompressedBase85TTF(fa_regular_400_compressed_data_base85, iconFontSize, &icons_config, icons_ranges);
+  io.Fonts->AddFontFromMemoryCompressedBase85TTF(fa_solid_900_compressed_data_base85, iconFontSize, &icons_config, icons_ranges);
+
   // add Rubik Regular font
   ImFont* RubikRegularFont = io.Fonts->AddFontFromMemoryCompressedBase85TTF(RubikRegular_compressed_data_base85, baseFontSize);
 
@@ -251,7 +255,7 @@ int main(int argc, char** argv)
   io.Fonts->AddFontFromMemoryCompressedBase85TTF(fa_regular_400_compressed_data_base85, iconFontSize, &icons_config, icons_ranges);
   io.Fonts->AddFontFromMemoryCompressedBase85TTF(fa_solid_900_compressed_data_base85, iconFontSize, &icons_config, icons_ranges);
 
-  ImFont* fonts[] = { RobotoMonoRegularFont, RubikRegularFont };
+  ImFont* fonts[] = { DefaultFont, RobotoMonoRegularFont, RubikRegularFont };
 
   // Our state
   ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);

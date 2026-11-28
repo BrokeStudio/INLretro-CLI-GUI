@@ -28,7 +28,7 @@ namespace Settings
     "dark",                          // theme
     "scripts/inlretro_main.lua",     // main_script (default)
     "scripts/inlretro_fwupdate.lua", // firmware_update_script (default)
-    0,                               // Roboto Mono Regular as default font
+    1,                               // Roboto Mono Regular as default font
     true,                            // save_on_exit
     false                            // imgui_demo
   };
@@ -260,7 +260,7 @@ namespace Settings
       ImGui::TextUnformatted("Font");
       ImGui::TableSetColumnIndex(1);
       ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
-      ImGui::Combo("##settings_font", &settings.font, "Roboto Mono Regular\0Rubik Regular\0");
+      ImGui::Combo("##settings_font", &settings.font, "ImGui default font\0Roboto Mono Regular\0Rubik Regular\0");
 
       // main script
       ImGui::TableNextRow();
@@ -315,7 +315,7 @@ namespace Settings
     ImGui::BeginChild("About");
     ImGui::Text(ICON_FA_MICROCHIP " INLretro GUI v%s", get_host_version_string());
     ImGui::Separator();
-    ImGui::Text("2024-2025, Broke Studio");
+    ImGui::Text("2024-2026, Broke Studio");
     ImGui::Text("Developed by Antoine Gohin");
     ImGui::Separator();
     ImGui::Text("Based on the original");
