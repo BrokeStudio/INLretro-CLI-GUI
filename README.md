@@ -136,13 +136,9 @@ This project uses:
 
 This project uses the following fonts:
 
-- **Roboto Mono Regular**
-  Licensed under the [SIL Open Font License, Version 1.1](host/GUI/fonts/RobotoMonoRegular-License.txt).  
-  Copyright © The Roboto Mono Project Authors.
-
-- **Rubik Regular**
-  Licensed under the [SIL Open Font License, Version 1.1](host/GUI/fonts/RubikRegular-License.txt).  
-  Copyright © The Rubik Project Authors.
+- **Roboto Mono Regular**, licensed under the [SIL Open Font License, Version 1.1](host/GUI/fonts/RobotoMonoRegular-License.txt)
+- **Rubik Regular**, licensed under the [SIL Open Font License, Version 1.1](host/GUI/fonts/RubikRegular-License.txt)
+- **Font Awesome 6 Free**, licensed under the [SIL Open Font License 1.1](GUI/fonts/FontAwesome-License.txt)
 
 ---
 
@@ -173,9 +169,9 @@ For bug reports and requests for additional system or mapper support, [open an i
 
 For bug reports, please include:
 
-- Your operating system and application version.
-- Your programmer model and firmware version.
-- The cartridge, mapper, and operation involved.
-- Steps to reproduce the problem and any error messages.
+- Your operating system and application version
+- Your programmer model and firmware version
+- The cartridge, mapper, and operation involved
+- Steps to reproduce the problem and any error messages
 
 You can also join the [Broke Studio Discord server](https://discord.gg/FffVMAuhTX) for questions and discussion.

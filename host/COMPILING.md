@@ -14,12 +14,12 @@ Unless otherwise stated, run the commands below from the `host/` directory.
 
 The [host CI workflow](../.github/workflows/build-host.yml) currently uses these Premake versions:
 
-| Target | Premake version | Generator |
-| --- | --- | --- |
-| Windows | 5.0.0-beta8 | `vs2026` |
-| Linux x86_64 | 5.0.0-beta2 | `gmake` |
-| macOS Apple Silicon | 5.0.0-beta8 | `gmake` |
-| macOS Intel | 5.0.0-beta2 | `gmake` |
+| Target              | Premake version | Generator |
+| ------------------- | --------------- | --------- |
+| Windows             | 5.0.0-beta8     | `vs2026`  |
+| Linux x86_64        | 5.0.0-beta2     | `gmake`   |
+| macOS Apple Silicon | 5.0.0-beta8     | `gmake`   |
+| macOS Intel         | 5.0.0-beta2     | `gmake`   |
 
 The examples below follow the CI generators. The helper scripts in `Scripts/` must be run from that directory because they change to their parent directory; the Linux helper currently uses `gmake2` instead of the CI's `gmake`.
 
